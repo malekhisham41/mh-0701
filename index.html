@@ -25,15 +25,18 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,
    radial-gradient(70vw 46vh at 84% -6%,rgba(229,25,46,.26),transparent 68%),
    radial-gradient(52vw 40vh at -6% 34%,rgba(229,25,46,.10),transparent 70%),
    radial-gradient(60vw 40vh at 50% 106%,rgba(229,25,46,.10),transparent 70%)}
-.bg .player{position:absolute;right:5%;top:26%;height:52vh;opacity:.085;
+.bg .player{position:absolute;right:-2%;top:16%;height:78vh;opacity:.17;
   filter:grayscale(.35) contrast(1.03) brightness(.96);
   -webkit-mask-image:linear-gradient(to left,transparent 0,#000 22%,#000 70%,transparent 100%),linear-gradient(to bottom,transparent 0,#000 24%,#000 58%,transparent 92%);
   -webkit-mask-composite:source-in;mask-image:linear-gradient(to left,transparent 0,#000 22%,#000 70%,transparent 100%);mask-composite:intersect}
+.bg .lshot{position:absolute;left:-2%;top:16%;height:78vh;opacity:.16;
+  filter:grayscale(.55) contrast(1.05) brightness(.86);
+  -webkit-mask-image:linear-gradient(to right,transparent 0,#000 22%,#000 70%,transparent 100%),linear-gradient(to bottom,transparent 0,#000 24%,#000 58%,transparent 92%);
+  -webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent 0,#000 22%,#000 70%,transparent 100%);mask-composite:intersect}
 .bg .team{position:absolute;left:-8%;bottom:4%;width:74vw;max-width:720px;opacity:.13;
   -webkit-mask-image:radial-gradient(70% 70% at 30% 60%,#000 20%,transparent 78%);
   mask-image:radial-gradient(70% 70% at 30% 60%,#000 20%,transparent 78%)}
 .plan{position:relative}
-.plan .day{background:rgba(11,11,13,.70)}
 .plan > .pmark{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-4deg);width:min(90%,700px);opacity:.10;pointer-events:none;z-index:-1}
 .bg .grain{position:absolute;inset:0;opacity:.5;background-image:radial-gradient(rgba(255,255,255,.05) .5px,transparent .5px);background-size:3px 3px;mix-blend-mode:overlay}
 
@@ -121,7 +124,8 @@ h1 .r{color:var(--red-l)}
 .foot .cr{margin-top:14px;font-size:9.5px;color:#4a4a53;line-height:1.7}
 
 @media(max-width:430px){
-  .bg .player{height:56vh;top:8%;right:-24%;opacity:.13}
+  .bg .player{height:56vh;top:8%;right:-8%;opacity:.13}
+  .bg .lshot{height:56vh;top:52%;left:-14%;opacity:.12}
   .bg .team{width:120vw;left:-30%;opacity:.09}
   .dn{font-size:36px}
   .row{padding:13px 11px;gap:9px}
@@ -134,6 +138,7 @@ h1 .r{color:var(--red-l)}
 <body>
 
 <div class="bg">
+  <img class="lshot" src="assets/player.jpg" alt="" aria-hidden="true">
   <img class="player" src="assets/shikabala.jpg" alt="" aria-hidden="true">
   <img class="team" src="assets/team-1969.jpg" alt="" aria-hidden="true">
   <div class="grain"></div>
@@ -149,7 +154,7 @@ h1 .r{color:var(--red-l)}
   <header class="hero">
     <div class="eyebrow"><span class="dot"></span>Theory · January 2027</div>
     <h1>Finals<br><span class="r">Plan</span></h1>
-    <p>Seven days, <b>24</b> to <b>30 December</b>, and one job: cardio, the first paper on <b>Sunday 3 January</b>. All fifteen CVS blocks run across the week in your own subject order — physiology, anatomy, pharma, patho, bio, histo, micro — each with its items written under it. Day 1 opens with the full Renal biochemistry; after that it is cardio only.</p>
+    <p>Seven days, <b>24</b> to <b>30 December</b>, and one job: cardio, the first paper on <b>Sunday 3 January</b>. All fifteen CVS blocks run across the week in your own subject order — physiology, anatomy, pharma, patho, bio, histo, micro — each with its items written under it. Day 1 opens with Block 1, then Bio 1 (Dialysis) and Renal 1. Every day ends with question solving on everything studied so far.</p>
     <div class="mods">
       <span class="mod"><i>●</i>CVS · first paper 3 Jan</span>
       <span class="mod"><i>●</i>15 blocks · 7 days</span>
@@ -173,68 +178,63 @@ h1 .r{color:var(--red-l)}
   <article class="day" id="d1" data-date="2026-12-24">
     <div class="dh"><div class="dn"><sub>Day</sub>01</div><div class="dt"><b>Thursday</b>24 December</div><div class="dbadge">Start</div></div>
     <ul class="rows">
-      <li class="row ren"><div class="body"><span class="tag">Renal · complete</span><span class="s">Biochemistry</span><span class="n">The whole chapter, front to back</span></div><button class="tm">00:00</button></li>
-      <li class="row"><div class="body"><span class="tag">CVS · Block 1</span><span class="s">Physiology</span><span class="n">Introduction · Autorhythmicity · Excitability · Conductivity · Contractility</span></div><button class="tm">00:00</button></li>
-      <li class="row all"><div class="body"><span class="tag">All</span><span class="s">Question Solving</span><span class="n">On today's blocks only</span></div><button class="tm">00:00</button></li>
+      <li class="row"><div class="body"><span class="tag">CVS &#183; Block 1</span><span class="s">Physiology</span><span class="n">Introduction &#183; Autorhythmicity &#183; Excitability &#183; Conductivity &#183; Contractility</span></div><button class="tm">00:00</button></li>
+      <li class="row"><div class="body"><span class="tag">Bio &#183; 1</span><span class="s">Biochemistry</span><span class="n">Dialysis</span></div><button class="tm">00:00</button></li>
+      <li class="row"><div class="body"><span class="tag">Renal &#183; 1</span><span class="s">Biochemistry</span><span class="n">Renal chapter, lecture 1</span></div><button class="tm">00:00</button></li>
+      <li class="row all"><div class="body"><span class="tag">All</span><span class="s">Question Solving</span><span class="n">On today&#39;s blocks only</span></div><button class="tm">00:00</button></li>
     </ul>
   </article>
-
   <article class="day" id="d2" data-date="2026-12-25">
     <div class="dh"><div class="dn"><sub>Day</sub>02</div><div class="dt"><b>Friday</b>25 December</div></div>
     <ul class="rows">
-      <li class="row"><div class="body"><span class="tag">CVS · Block 2</span><span class="s">Physiology</span><span class="n">Cardiac cycle · ECG · Jugular venous pressure · Loop of volume</span></div><button class="tm">00:00</button></li>
-      <li class="row"><div class="body"><span class="tag">CVS · Block 3</span><span class="s">Physiology</span><span class="n">Regulation of heart rate · Cardiac output (COP) · Cardiac reserve</span></div><button class="tm">00:00</button></li>
-      <li class="row all"><div class="body"><span class="tag">All</span><span class="s">Question Solving</span><span class="n">On today's blocks only</span></div><button class="tm">00:00</button></li>
+      <li class="row"><div class="body"><span class="tag">CVS &#183; Block 2</span><span class="s">Physiology</span><span class="n">Cardiac cycle &#183; ECG &#183; Jugular venous pressure &#183; Loop of volume</span></div><button class="tm">00:00</button></li>
+      <li class="row"><div class="body"><span class="tag">CVS &#183; Block 3</span><span class="s">Physiology</span><span class="n">Regulation of heart rate &#183; Cardiac output (COP) &#183; Cardiac reserve</span></div><button class="tm">00:00</button></li>
+      <li class="row"><div class="body"><span class="tag">CVS &#183; Block 4</span><span class="s">Physiology</span><span class="n">Blood flow &#183; Arterial blood pressure &#183; Regulation of ABP &#183; Regulation of arteriolar diameter &#183; Shock</span></div><button class="tm">00:00</button></li>
+      <li class="row all"><div class="body"><span class="tag">All</span><span class="s">Question Solving</span><span class="n">Everything from days 1-2</span></div><button class="tm">00:00</button></li>
     </ul>
   </article>
-
   <article class="day" id="d3" data-date="2026-12-26">
     <div class="dh"><div class="dn"><sub>Day</sub>03</div><div class="dt"><b>Saturday</b>26 December</div></div>
     <ul class="rows">
-      <li class="row"><div class="body"><span class="tag">CVS · Block 4</span><span class="s">Physiology</span><span class="n">Blood flow · Arterial blood pressure · Regulation of ABP · Regulation of arteriolar diameter · Shock</span></div><button class="tm">00:00</button></li>
-      <li class="row"><div class="body"><span class="tag">CVS · Block 5</span><span class="s">Physiology</span><span class="n">Capillary circulation · Coronary circulation · Cutaneous circulation · Venous circulation · Pulmonary circulation · Effect of exercise</span></div><button class="tm">00:00</button></li>
-      <li class="row all"><div class="body"><span class="tag">All</span><span class="s">Question Solving</span><span class="n">On today's blocks only</span></div><button class="tm">00:00</button></li>
+      <li class="row"><div class="body"><span class="tag">CVS &#183; Block 5</span><span class="s">Physiology</span><span class="n">Capillary circulation &#183; Coronary circulation &#183; Cutaneous circulation &#183; Venous circulation &#183; Pulmonary circulation &#183; Effect of exercise</span></div><button class="tm">00:00</button></li>
+      <li class="row"><div class="body"><span class="tag">CVS &#183; Block 6</span><span class="s">Anatomy</span><span class="n">Mediastinum &#183; External features of the heart &#183; Internal features of the heart &#183; Arteries &#183; Veins</span></div><button class="tm">00:00</button></li>
+      <li class="row"><div class="body"><span class="tag">CVS &#183; Block 8</span><span class="s">Pharma</span><span class="n">Hypertension</span></div><button class="tm">00:00</button></li>
+      <li class="row all"><div class="body"><span class="tag">All</span><span class="s">Question Solving</span><span class="n">Everything from days 1-3</span></div><button class="tm">00:00</button></li>
     </ul>
   </article>
-
   <article class="day" id="d4" data-date="2026-12-27">
     <div class="dh"><div class="dn"><sub>Day</sub>04</div><div class="dt"><b>Sunday</b>27 December</div></div>
     <ul class="rows">
-      <li class="row"><div class="body"><span class="tag">CVS · Block 6</span><span class="s">Anatomy</span><span class="n">Mediastinum · External features of the heart · Internal features of the heart · Arteries · Veins</span></div><button class="tm">00:00</button></li>
-      <li class="row"><div class="body"><span class="tag">CVS · Block 7</span><span class="s">Anatomy</span><span class="n">Development of the heart · Development of the vascular system · Congenital anomalies of the heart and vessels · Fetal circulation</span></div><button class="tm">00:00</button></li>
-      <li class="row all"><div class="body"><span class="tag">All</span><span class="s">Question Solving</span><span class="n">On today's blocks only</span></div><button class="tm">00:00</button></li>
+      <li class="row"><div class="body"><span class="tag">CVS &#183; Block 7</span><span class="s">Anatomy</span><span class="n">Development of the heart &#183; Development of the vascular system &#183; Congenital anomalies of the heart and vessels &#183; Fetal circulation</span></div><button class="tm">00:00</button></li>
+      <li class="row"><div class="body"><span class="tag">CVS &#183; Block 9</span><span class="s">Pharma</span><span class="n">Heart failure &#183; Ischemic heart disease &#183; Rheumatic fever</span></div><button class="tm">00:00</button></li>
+      <li class="row"><div class="body"><span class="tag">CVS &#183; Block 10</span><span class="s">Pharma</span><span class="n">Arrhythmia &#183; Hyperlipidemia</span></div><button class="tm">00:00</button></li>
+      <li class="row all"><div class="body"><span class="tag">All</span><span class="s">Question Solving</span><span class="n">Everything from days 1-4</span></div><button class="tm">00:00</button></li>
     </ul>
   </article>
-
   <article class="day" id="d5" data-date="2026-12-28">
     <div class="dh"><div class="dn"><sub>Day</sub>05</div><div class="dt"><b>Monday</b>28 December</div></div>
     <ul class="rows">
-      <li class="row"><div class="body"><span class="tag">CVS · Block 8</span><span class="s">Pharma</span><span class="n">Hypertension</span></div><button class="tm">00:00</button></li>
-      <li class="row"><div class="body"><span class="tag">CVS · Block 9</span><span class="s">Pharma</span><span class="n">Heart failure · Ischemic heart disease · Rheumatic fever</span></div><button class="tm">00:00</button></li>
-      <li class="row"><div class="body"><span class="tag">CVS · Block 10</span><span class="s">Pharma</span><span class="n">Arrhythmia · Hyperlipidemia</span></div><button class="tm">00:00</button></li>
-      <li class="row all"><div class="body"><span class="tag">All</span><span class="s">Question Solving</span><span class="n">On today's blocks only</span></div><button class="tm">00:00</button></li>
+      <li class="row"><div class="body"><span class="tag">CVS &#183; Block 11 &#183; Part 1</span><span class="s">Patho</span><span class="n">Rheumatic fever &#183; Pericarditis &#183; Myocarditis &#183; Endocarditis &#183; Hypertension</span></div><button class="tm">00:00</button></li>
+      <li class="row"><div class="body"><span class="tag">CVS &#183; Block 14</span><span class="s">Bio</span><span class="n">5 lectures</span></div><button class="tm">00:00</button></li>
+      <li class="row all"><div class="body"><span class="tag">All</span><span class="s">Question Solving</span><span class="n">Everything from days 1-5</span></div><button class="tm">00:00</button></li>
     </ul>
   </article>
-
-  <div class="lower">
   <article class="day" id="d6" data-date="2026-12-29">
     <div class="dh"><div class="dn"><sub>Day</sub>06</div><div class="dt"><b>Tuesday</b>29 December</div></div>
     <ul class="rows">
-      <li class="row"><div class="body"><span class="tag">CVS · Block 11</span><span class="s">Patho</span><span class="n">Rheumatic fever · Pericarditis · Myocarditis · Endocarditis · Hypertension · Arteriosclerosis · Ischemic heart disease (IHD) · Valvular heart disease · Cardiac tumors · Vascular tumors &amp; congenital heart disease · Heart failure</span></div><button class="tm">00:00</button></li>
-      <li class="row"><div class="body"><span class="tag">CVS · Block 14</span><span class="s">Bio</span><span class="n">5 lectures</span></div><button class="tm">00:00</button></li>
-      <li class="row all"><div class="body"><span class="tag">All</span><span class="s">Question Solving</span><span class="n">On today's blocks only</span></div><button class="tm">00:00</button></li>
+      <li class="row"><div class="body"><span class="tag">CVS &#183; Block 11 &#183; Part 2</span><span class="s">Patho</span><span class="n">Arteriosclerosis &#183; Ischemic heart disease (IHD) &#183; Valvular heart disease &#183; Cardiac tumors &#183; Vascular tumors &amp; congenital heart disease &#183; Heart failure</span></div><button class="tm">00:00</button></li>
+      <li class="row"><div class="body"><span class="tag">CVS &#183; Block 12</span><span class="s">Histo</span><span class="n">LM of cardiac muscle &#183; EM of cardiac muscle &#183; Artery and vein &#183; Blood capillaries</span></div><button class="tm">00:00</button></li>
+      <li class="row all"><div class="body"><span class="tag">All</span><span class="s">Question Solving</span><span class="n">Everything from days 1-6</span></div><button class="tm">00:00</button></li>
     </ul>
   </article>
-
   <article class="day" id="d7" data-date="2026-12-30">
     <div class="dh"><div class="dn"><sub>Day</sub>07</div><div class="dt"><b>Wednesday</b>30 December</div><div class="dbadge">Finish</div></div>
     <ul class="rows">
-      <li class="row"><div class="body"><span class="tag">CVS · Block 12</span><span class="s">Histo</span><span class="n">LM of cardiac muscle · EM of cardiac muscle · Artery and vein · Blood capillaries</span></div><button class="tm">00:00</button></li>
-      <li class="row"><div class="body"><span class="tag">CVS · Block 13</span><span class="s">Micro</span><span class="n">4 lectures</span></div><button class="tm">00:00</button></li>
-      <li class="row"><div class="body"><span class="tag">CVS · Block 15</span><span class="s">Clinical</span><span class="n">Clinical cardiology · 4 lectures</span></div><button class="tm">00:00</button></li>
+      <li class="row"><div class="body"><span class="tag">CVS &#183; Block 13</span><span class="s">Micro</span><span class="n">4 lectures</span></div><button class="tm">00:00</button></li>
+      <li class="row"><div class="body"><span class="tag">CVS &#183; Block 15</span><span class="s">Clinical</span><span class="n">Clinical cardiology &#183; 4 lectures</span></div><button class="tm">00:00</button></li>
       <li class="row all"><div class="body"><span class="tag">All</span><span class="s">Full Cardio Pass</span><span class="n">Every block, front to back</span></div><button class="tm">00:00</button></li>
       <li class="row all"><div class="body"><span class="tag">All</span><span class="s">Past Papers</span><span class="n">Timed, closed book</span></div><button class="tm">00:00</button></li>
-      <li class="row all"><div class="body"><span class="tag">All</span><span class="s">Question Solving</span><span class="n">On today's blocks only</span></div><button class="tm">00:00</button></li>
+      <li class="row all"><div class="body"><span class="tag">All</span><span class="s">Question Solving</span><span class="n">Everything from days 1-7</span></div><button class="tm">00:00</button></li>
     </ul>
   </article>
   </div>
@@ -250,8 +250,8 @@ h1 .r{color:var(--red-l)}
 
   <div class="foot">
     <b>How it works</b>
-    Tap a row to start its timer, tap again to pause, double-tap to reset. Cardio runs through every day because it is the first paper; Renal biochemistry opens day 1; the rest follows your own subject order: physiology, anatomy, pharma, patho, bio, histo, micro. Lecture ranges inside each subject are still to be set with you.
-    <div class="cr">Zamalek crest from the club badge. Player photo: Shikabala, 2021, Wikimedia Commons, CC BY 4.0. Team photo: Zamalek 1969, Wikimedia Commons, CC0.</div>
+    Tap a row to start its timer, tap again to pause, double-tap to reset. Cardio is the first paper, so the whole module runs across these seven days in your own block order: physiology, anatomy, pharma, patho, bio, histo, micro. Day 1 opens with Block 1, then Bio 1 (Dialysis) and Renal 1. Block 11 is split across days 5 and 6, and the last day closes with a full pass and past papers.
+    <div class="cr">Zamalek crest from the club badge. Shikabala photo: 2021, Wikimedia Commons, CC BY 4.0. Team photo: Zamalek 1969, Wikimedia Commons, CC0.</div>
   </div>
 </div>
 
