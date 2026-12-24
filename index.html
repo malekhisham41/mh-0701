@@ -40,6 +40,19 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,
 .plan > .pmark{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-4deg);width:min(90%,700px);opacity:.10;pointer-events:none;z-index:-1}
 .bg .grain{position:absolute;inset:0;opacity:.5;background-image:radial-gradient(rgba(255,255,255,.05) .5px,transparent .5px);background-size:3px 3px;mix-blend-mode:overlay}
 
+
+/* day meta, done ticks */
+.dh .dmeta{margin-left:auto;display:flex;align-items:center;gap:9px;white-space:nowrap}
+.dh .dtot{font:600 12px/1 Inter,sans-serif;letter-spacing:.06em;font-variant-numeric:tabular-nums;color:#fff;background:#08080a;border:1px solid var(--line);border-radius:999px;padding:7px 10px}
+.dh .dck{font:500 10px/1 Inter,sans-serif;letter-spacing:.14em;color:var(--dim);text-transform:uppercase}
+.dh .dmeta + .dbadge{margin-left:10px}
+.ck{position:relative;z-index:1;flex:none;width:30px;height:30px;padding:0;border-radius:50%;border:1px solid var(--line);background:#08080a;color:transparent;cursor:pointer;display:grid;place-items:center;transition:.16s}
+.ck:hover{border-color:rgba(229,25,46,.6)}
+.row.done .ck{background:var(--red);border-color:var(--red);color:#fff}
+.row.done .body{opacity:.45}
+.row.done .s{text-decoration:line-through;text-decoration-color:rgba(255,255,255,.4)}
+.row.done .tm{opacity:.5}
+
 .wrap{position:relative;z-index:2;max-width:840px;margin:0 auto;padding:0 18px 96px}
 
 /* ---------- sticky bar ---------- */
@@ -131,6 +144,10 @@ h1 .r{color:var(--red-l)}
   .row{padding:13px 11px;gap:9px}
   .tm{min-width:62px;padding:9px 10px}
   .bar .chip{display:none}
+  .dh{flex-wrap:wrap;gap:9px 10px}
+  .dh .dmeta{order:6;margin-left:0;width:100%;justify-content:flex-end}
+  .dh .dbadge{order:5}
+  .dh .dtot{font-size:11px;padding:6px 9px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
@@ -154,7 +171,7 @@ h1 .r{color:var(--red-l)}
   <header class="hero">
     <div class="eyebrow"><span class="dot"></span>Theory · January 2027</div>
     <h1>Finals<br><span class="r">Plan</span></h1>
-    <p>Seven days, <b>24</b> to <b>30 December</b>, and one job: cardio, the first paper on <b>Sunday 3 January</b>. All fifteen CVS blocks run across the week in your own subject order — physiology, anatomy, pharma, patho, bio, histo, micro — each with its items written under it. Day 1 opens with Block 1, then Bio 1 (Dialysis) and the complete Renal biochemistry. Every day ends with question solving on everything studied so far.</p>
+    <p>Seven days, <b>24</b> to <b>30 December</b>, and one job: cardio, the first paper on <b>Sunday 3 January</b>. All fifteen CVS blocks run across the week in your own subject order — physiology, anatomy, pharma, patho, bio, histo, micro — each with its items written under it. Day 1 opens with Block 1, then the complete Renal biochemistry, the whole chapter in one row. Every day ends with question solving on everything studied so far.</p>
     <div class="mods">
       <span class="mod"><i>●</i>CVS · first paper 3 Jan</span>
       <span class="mod"><i>●</i>15 blocks · 7 days</span>
@@ -176,65 +193,64 @@ h1 .r{color:var(--red-l)}
   <div class="plan">
   <img class="pmark" src="assets/crest.svg" alt="" aria-hidden="true">
   <article class="day" id="d1" data-date="2026-12-24">
-    <div class="dh"><div class="dn"><sub>Day</sub>01</div><div class="dt"><b>Thursday</b>24 December</div><div class="dbadge">Start</div></div>
+    <div class="dh"><div class="dn"><sub>Day</sub>01</div><div class="dt"><b>Thursday</b>24 December</div><div class="dbadge">Start</div><div class="dmeta"><b class="dtot">00:00</b><span class="dck">0/0</span></div></div>
     <ul class="rows">
-      <li class="row"><div class="body"><span class="tag">CVS &#183; Block 1</span><span class="s">Physiology</span><span class="n">Introduction &#183; Autorhythmicity &#183; Excitability &#183; Conductivity &#183; Contractility</span></div><button class="tm">00:00</button></li>
-      <li class="row"><div class="body"><span class="tag">Bio &#183; 1</span><span class="s">Biochemistry</span><span class="n">Dialysis</span></div><button class="tm">00:00</button></li>
-      <li class="row"><div class="body"><span class="tag">Renal &#183; complete</span><span class="s">Biochemistry</span><span class="n">The whole chapter, front to back</span></div><button class="tm">00:00</button></li>
-      <li class="row all"><div class="body"><span class="tag">All</span><span class="s">Question Solving</span><span class="n">On today&#39;s blocks only</span></div><button class="tm">00:00</button></li>
+      <li class="row"><div class="body"><span class="tag">CVS &#183; Block 1</span><span class="s">Physiology</span><span class="n">Introduction &#183; Autorhythmicity &#183; Excitability &#183; Conductivity &#183; Contractility</span></div><button class="tm">00:00</button><button class="ck" aria-label="Mark done" aria-pressed="false"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5.2 5.2L20 6.5"/></svg></button></li>
+      <li class="row"><div class="body"><span class="tag">Renal &#183; complete</span><span class="s">Biochemistry</span><span class="n">The whole chapter, front to back</span></div><button class="tm">00:00</button><button class="ck" aria-label="Mark done" aria-pressed="false"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5.2 5.2L20 6.5"/></svg></button></li>
+      <li class="row all"><div class="body"><span class="tag">All</span><span class="s">Question Solving</span><span class="n">On today&#39;s blocks only</span></div><button class="tm">00:00</button><button class="ck" aria-label="Mark done" aria-pressed="false"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5.2 5.2L20 6.5"/></svg></button></li>
     </ul>
   </article>
   <article class="day" id="d2" data-date="2026-12-25">
-    <div class="dh"><div class="dn"><sub>Day</sub>02</div><div class="dt"><b>Friday</b>25 December</div></div>
+    <div class="dh"><div class="dn"><sub>Day</sub>02</div><div class="dt"><b>Friday</b>25 December</div><div class="dmeta"><b class="dtot">00:00</b><span class="dck">0/0</span></div></div>
     <ul class="rows">
-      <li class="row"><div class="body"><span class="tag">CVS &#183; Block 2</span><span class="s">Physiology</span><span class="n">Cardiac cycle &#183; ECG &#183; Jugular venous pressure &#183; Loop of volume</span></div><button class="tm">00:00</button></li>
-      <li class="row"><div class="body"><span class="tag">CVS &#183; Block 3</span><span class="s">Physiology</span><span class="n">Regulation of heart rate &#183; Cardiac output (COP) &#183; Cardiac reserve</span></div><button class="tm">00:00</button></li>
-      <li class="row"><div class="body"><span class="tag">CVS &#183; Block 4</span><span class="s">Physiology</span><span class="n">Blood flow &#183; Arterial blood pressure &#183; Regulation of ABP &#183; Regulation of arteriolar diameter &#183; Shock</span></div><button class="tm">00:00</button></li>
-      <li class="row all"><div class="body"><span class="tag">All</span><span class="s">Question Solving</span><span class="n">Everything from days 1-2</span></div><button class="tm">00:00</button></li>
+      <li class="row"><div class="body"><span class="tag">CVS &#183; Block 2</span><span class="s">Physiology</span><span class="n">Cardiac cycle &#183; ECG &#183; Jugular venous pressure &#183; Loop of volume</span></div><button class="tm">00:00</button><button class="ck" aria-label="Mark done" aria-pressed="false"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5.2 5.2L20 6.5"/></svg></button></li>
+      <li class="row"><div class="body"><span class="tag">CVS &#183; Block 3</span><span class="s">Physiology</span><span class="n">Regulation of heart rate &#183; Cardiac output (COP) &#183; Cardiac reserve</span></div><button class="tm">00:00</button><button class="ck" aria-label="Mark done" aria-pressed="false"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5.2 5.2L20 6.5"/></svg></button></li>
+      <li class="row"><div class="body"><span class="tag">CVS &#183; Block 4</span><span class="s">Physiology</span><span class="n">Blood flow &#183; Arterial blood pressure &#183; Regulation of ABP &#183; Regulation of arteriolar diameter &#183; Shock</span></div><button class="tm">00:00</button><button class="ck" aria-label="Mark done" aria-pressed="false"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5.2 5.2L20 6.5"/></svg></button></li>
+      <li class="row all"><div class="body"><span class="tag">All</span><span class="s">Question Solving</span><span class="n">Everything from days 1-2</span></div><button class="tm">00:00</button><button class="ck" aria-label="Mark done" aria-pressed="false"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5.2 5.2L20 6.5"/></svg></button></li>
     </ul>
   </article>
   <article class="day" id="d3" data-date="2026-12-26">
-    <div class="dh"><div class="dn"><sub>Day</sub>03</div><div class="dt"><b>Saturday</b>26 December</div></div>
+    <div class="dh"><div class="dn"><sub>Day</sub>03</div><div class="dt"><b>Saturday</b>26 December</div><div class="dmeta"><b class="dtot">00:00</b><span class="dck">0/0</span></div></div>
     <ul class="rows">
-      <li class="row"><div class="body"><span class="tag">CVS &#183; Block 5</span><span class="s">Physiology</span><span class="n">Capillary circulation &#183; Coronary circulation &#183; Cutaneous circulation &#183; Venous circulation &#183; Pulmonary circulation &#183; Effect of exercise</span></div><button class="tm">00:00</button></li>
-      <li class="row"><div class="body"><span class="tag">CVS &#183; Block 6</span><span class="s">Anatomy</span><span class="n">Mediastinum &#183; External features of the heart &#183; Internal features of the heart &#183; Arteries &#183; Veins</span></div><button class="tm">00:00</button></li>
-      <li class="row"><div class="body"><span class="tag">CVS &#183; Block 8</span><span class="s">Pharma</span><span class="n">Hypertension</span></div><button class="tm">00:00</button></li>
-      <li class="row all"><div class="body"><span class="tag">All</span><span class="s">Question Solving</span><span class="n">Everything from days 1-3</span></div><button class="tm">00:00</button></li>
+      <li class="row"><div class="body"><span class="tag">CVS &#183; Block 5</span><span class="s">Physiology</span><span class="n">Capillary circulation &#183; Coronary circulation &#183; Cutaneous circulation &#183; Venous circulation &#183; Pulmonary circulation &#183; Effect of exercise</span></div><button class="tm">00:00</button><button class="ck" aria-label="Mark done" aria-pressed="false"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5.2 5.2L20 6.5"/></svg></button></li>
+      <li class="row"><div class="body"><span class="tag">CVS &#183; Block 6</span><span class="s">Anatomy</span><span class="n">Mediastinum &#183; External features of the heart &#183; Internal features of the heart &#183; Arteries &#183; Veins</span></div><button class="tm">00:00</button><button class="ck" aria-label="Mark done" aria-pressed="false"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5.2 5.2L20 6.5"/></svg></button></li>
+      <li class="row"><div class="body"><span class="tag">CVS &#183; Block 8</span><span class="s">Pharma</span><span class="n">Hypertension</span></div><button class="tm">00:00</button><button class="ck" aria-label="Mark done" aria-pressed="false"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5.2 5.2L20 6.5"/></svg></button></li>
+      <li class="row all"><div class="body"><span class="tag">All</span><span class="s">Question Solving</span><span class="n">Everything from days 1-3</span></div><button class="tm">00:00</button><button class="ck" aria-label="Mark done" aria-pressed="false"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5.2 5.2L20 6.5"/></svg></button></li>
     </ul>
   </article>
   <article class="day" id="d4" data-date="2026-12-27">
-    <div class="dh"><div class="dn"><sub>Day</sub>04</div><div class="dt"><b>Sunday</b>27 December</div></div>
+    <div class="dh"><div class="dn"><sub>Day</sub>04</div><div class="dt"><b>Sunday</b>27 December</div><div class="dmeta"><b class="dtot">00:00</b><span class="dck">0/0</span></div></div>
     <ul class="rows">
-      <li class="row"><div class="body"><span class="tag">CVS &#183; Block 7</span><span class="s">Anatomy</span><span class="n">Development of the heart &#183; Development of the vascular system &#183; Congenital anomalies of the heart and vessels &#183; Fetal circulation</span></div><button class="tm">00:00</button></li>
-      <li class="row"><div class="body"><span class="tag">CVS &#183; Block 9</span><span class="s">Pharma</span><span class="n">Heart failure &#183; Ischemic heart disease &#183; Rheumatic fever</span></div><button class="tm">00:00</button></li>
-      <li class="row"><div class="body"><span class="tag">CVS &#183; Block 10</span><span class="s">Pharma</span><span class="n">Arrhythmia &#183; Hyperlipidemia</span></div><button class="tm">00:00</button></li>
-      <li class="row all"><div class="body"><span class="tag">All</span><span class="s">Question Solving</span><span class="n">Everything from days 1-4</span></div><button class="tm">00:00</button></li>
+      <li class="row"><div class="body"><span class="tag">CVS &#183; Block 7</span><span class="s">Anatomy</span><span class="n">Development of the heart &#183; Development of the vascular system &#183; Congenital anomalies of the heart and vessels &#183; Fetal circulation</span></div><button class="tm">00:00</button><button class="ck" aria-label="Mark done" aria-pressed="false"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5.2 5.2L20 6.5"/></svg></button></li>
+      <li class="row"><div class="body"><span class="tag">CVS &#183; Block 9</span><span class="s">Pharma</span><span class="n">Heart failure &#183; Ischemic heart disease &#183; Rheumatic fever</span></div><button class="tm">00:00</button><button class="ck" aria-label="Mark done" aria-pressed="false"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5.2 5.2L20 6.5"/></svg></button></li>
+      <li class="row"><div class="body"><span class="tag">CVS &#183; Block 10</span><span class="s">Pharma</span><span class="n">Arrhythmia &#183; Hyperlipidemia</span></div><button class="tm">00:00</button><button class="ck" aria-label="Mark done" aria-pressed="false"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5.2 5.2L20 6.5"/></svg></button></li>
+      <li class="row all"><div class="body"><span class="tag">All</span><span class="s">Question Solving</span><span class="n">Everything from days 1-4</span></div><button class="tm">00:00</button><button class="ck" aria-label="Mark done" aria-pressed="false"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5.2 5.2L20 6.5"/></svg></button></li>
     </ul>
   </article>
   <article class="day" id="d5" data-date="2026-12-28">
-    <div class="dh"><div class="dn"><sub>Day</sub>05</div><div class="dt"><b>Monday</b>28 December</div></div>
+    <div class="dh"><div class="dn"><sub>Day</sub>05</div><div class="dt"><b>Monday</b>28 December</div><div class="dmeta"><b class="dtot">00:00</b><span class="dck">0/0</span></div></div>
     <ul class="rows">
-      <li class="row"><div class="body"><span class="tag">CVS &#183; Block 11 &#183; Part 1</span><span class="s">Patho</span><span class="n">Rheumatic fever &#183; Pericarditis &#183; Myocarditis &#183; Endocarditis &#183; Hypertension</span></div><button class="tm">00:00</button></li>
-      <li class="row"><div class="body"><span class="tag">CVS &#183; Block 14</span><span class="s">Bio</span><span class="n">5 lectures</span></div><button class="tm">00:00</button></li>
-      <li class="row all"><div class="body"><span class="tag">All</span><span class="s">Question Solving</span><span class="n">Everything from days 1-5</span></div><button class="tm">00:00</button></li>
+      <li class="row"><div class="body"><span class="tag">CVS &#183; Block 11 &#183; Part 1</span><span class="s">Patho</span><span class="n">Rheumatic fever &#183; Pericarditis &#183; Myocarditis &#183; Endocarditis &#183; Hypertension</span></div><button class="tm">00:00</button><button class="ck" aria-label="Mark done" aria-pressed="false"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5.2 5.2L20 6.5"/></svg></button></li>
+      <li class="row"><div class="body"><span class="tag">CVS &#183; Block 14</span><span class="s">Bio</span><span class="n">5 lectures</span></div><button class="tm">00:00</button><button class="ck" aria-label="Mark done" aria-pressed="false"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5.2 5.2L20 6.5"/></svg></button></li>
+      <li class="row all"><div class="body"><span class="tag">All</span><span class="s">Question Solving</span><span class="n">Everything from days 1-5</span></div><button class="tm">00:00</button><button class="ck" aria-label="Mark done" aria-pressed="false"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5.2 5.2L20 6.5"/></svg></button></li>
     </ul>
   </article>
   <article class="day" id="d6" data-date="2026-12-29">
-    <div class="dh"><div class="dn"><sub>Day</sub>06</div><div class="dt"><b>Tuesday</b>29 December</div></div>
+    <div class="dh"><div class="dn"><sub>Day</sub>06</div><div class="dt"><b>Tuesday</b>29 December</div><div class="dmeta"><b class="dtot">00:00</b><span class="dck">0/0</span></div></div>
     <ul class="rows">
-      <li class="row"><div class="body"><span class="tag">CVS &#183; Block 11 &#183; Part 2</span><span class="s">Patho</span><span class="n">Arteriosclerosis &#183; Ischemic heart disease (IHD) &#183; Valvular heart disease &#183; Cardiac tumors &#183; Vascular tumors &amp; congenital heart disease &#183; Heart failure</span></div><button class="tm">00:00</button></li>
-      <li class="row"><div class="body"><span class="tag">CVS &#183; Block 12</span><span class="s">Histo</span><span class="n">LM of cardiac muscle &#183; EM of cardiac muscle &#183; Artery and vein &#183; Blood capillaries</span></div><button class="tm">00:00</button></li>
-      <li class="row all"><div class="body"><span class="tag">All</span><span class="s">Question Solving</span><span class="n">Everything from days 1-6</span></div><button class="tm">00:00</button></li>
+      <li class="row"><div class="body"><span class="tag">CVS &#183; Block 11 &#183; Part 2</span><span class="s">Patho</span><span class="n">Arteriosclerosis &#183; Ischemic heart disease (IHD) &#183; Valvular heart disease &#183; Cardiac tumors &#183; Vascular tumors &amp; congenital heart disease &#183; Heart failure</span></div><button class="tm">00:00</button><button class="ck" aria-label="Mark done" aria-pressed="false"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5.2 5.2L20 6.5"/></svg></button></li>
+      <li class="row"><div class="body"><span class="tag">CVS &#183; Block 12</span><span class="s">Histo</span><span class="n">LM of cardiac muscle &#183; EM of cardiac muscle &#183; Artery and vein &#183; Blood capillaries</span></div><button class="tm">00:00</button><button class="ck" aria-label="Mark done" aria-pressed="false"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5.2 5.2L20 6.5"/></svg></button></li>
+      <li class="row all"><div class="body"><span class="tag">All</span><span class="s">Question Solving</span><span class="n">Everything from days 1-6</span></div><button class="tm">00:00</button><button class="ck" aria-label="Mark done" aria-pressed="false"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5.2 5.2L20 6.5"/></svg></button></li>
     </ul>
   </article>
   <article class="day" id="d7" data-date="2026-12-30">
-    <div class="dh"><div class="dn"><sub>Day</sub>07</div><div class="dt"><b>Wednesday</b>30 December</div><div class="dbadge">Finish</div></div>
+    <div class="dh"><div class="dn"><sub>Day</sub>07</div><div class="dt"><b>Wednesday</b>30 December</div><div class="dbadge">Finish</div><div class="dmeta"><b class="dtot">00:00</b><span class="dck">0/0</span></div></div>
     <ul class="rows">
-      <li class="row"><div class="body"><span class="tag">CVS &#183; Block 13</span><span class="s">Micro</span><span class="n">4 lectures</span></div><button class="tm">00:00</button></li>
-      <li class="row"><div class="body"><span class="tag">CVS &#183; Block 15</span><span class="s">Clinical</span><span class="n">Clinical cardiology &#183; 4 lectures</span></div><button class="tm">00:00</button></li>
-      <li class="row all"><div class="body"><span class="tag">All</span><span class="s">Full Cardio Pass</span><span class="n">Every block, front to back</span></div><button class="tm">00:00</button></li>
-      <li class="row all"><div class="body"><span class="tag">All</span><span class="s">Past Papers</span><span class="n">Timed, closed book</span></div><button class="tm">00:00</button></li>
-      <li class="row all"><div class="body"><span class="tag">All</span><span class="s">Question Solving</span><span class="n">Everything from days 1-7</span></div><button class="tm">00:00</button></li>
+      <li class="row"><div class="body"><span class="tag">CVS &#183; Block 13</span><span class="s">Micro</span><span class="n">4 lectures</span></div><button class="tm">00:00</button><button class="ck" aria-label="Mark done" aria-pressed="false"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5.2 5.2L20 6.5"/></svg></button></li>
+      <li class="row"><div class="body"><span class="tag">CVS &#183; Block 15</span><span class="s">Clinical</span><span class="n">Clinical cardiology &#183; 4 lectures</span></div><button class="tm">00:00</button><button class="ck" aria-label="Mark done" aria-pressed="false"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5.2 5.2L20 6.5"/></svg></button></li>
+      <li class="row all"><div class="body"><span class="tag">All</span><span class="s">Full Cardio Pass</span><span class="n">Every block, front to back</span></div><button class="tm">00:00</button><button class="ck" aria-label="Mark done" aria-pressed="false"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5.2 5.2L20 6.5"/></svg></button></li>
+      <li class="row all"><div class="body"><span class="tag">All</span><span class="s">Past Papers</span><span class="n">Timed, closed book</span></div><button class="tm">00:00</button><button class="ck" aria-label="Mark done" aria-pressed="false"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5.2 5.2L20 6.5"/></svg></button></li>
+      <li class="row all"><div class="body"><span class="tag">All</span><span class="s">Question Solving</span><span class="n">Everything from days 1-7</span></div><button class="tm">00:00</button><button class="ck" aria-label="Mark done" aria-pressed="false"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5.2 5.2L20 6.5"/></svg></button></li>
     </ul>
   </article>
   </div>
@@ -250,13 +266,20 @@ h1 .r{color:var(--red-l)}
 
   <div class="foot">
     <b>How it works</b>
-    Tap a row to start its timer, tap again to pause, double-tap to reset. Cardio is the first paper, so the whole module runs across these seven days in your own block order: physiology, anatomy, pharma, patho, bio, histo, micro. Day 1 opens with Block 1, then Bio 1 (Dialysis) and Renal 1. Block 11 is split across days 5 and 6, and the last day closes with a full pass and past papers.
+    Tap a row to start its timer, tap again to pause, double-tap to reset. Cardio is the first paper, so the whole module runs across these seven days in your own block order: physiology, anatomy, pharma, patho, bio, histo, micro. Day 1 opens with Block 1, then the whole Renal biochemistry in one row. Block 11 is split across days 5 and 6, and the last day closes with a full pass and past papers.
     <div class="cr">Zamalek crest from the club badge. Shikabala photo: 2021, Wikimedia Commons, CC BY 4.0. Team photo: Zamalek 1969, Wikimedia Commons, CC0.</div>
   </div>
 </div>
 
 <script>
 (function(){
+  var LS=window.localStorage, P='finals.v1.';
+  function get(k,d){try{var v=LS.getItem(P+k);return v===null?d:JSON.parse(v);}catch(e){return d;}}
+  function set(k,v){try{LS.setItem(P+k,JSON.stringify(v));}catch(e){}}
+  function fmt(t){t=Math.max(0,Math.round(t));var hh=Math.floor(t/3600),m=Math.floor(t%3600/60),s=t%60;
+    var mm=(hh||m>=10?'':'0')+m, ss=(s<10?'0':'')+s;
+    return hh? hh+':'+(m<10?'0':'')+m+':'+ss : mm+':'+ss;}
+
   var today=new Date(); today.setHours(0,0,0,0);
   var cards=[].slice.call(document.querySelectorAll('.day'));
   var marked=null;
@@ -265,22 +288,57 @@ h1 .r{color:var(--red-l)}
     if(!marked && d.getTime()===today.getTime()){marked=c;c.querySelector('.dbadge')&&(c.querySelector('.dbadge').textContent='Today');}
   });
   if(!marked){cards.forEach(function(c){var d=new Date(c.dataset.date+'T00:00:00');if(!marked&&d>=today){marked=c;var b=c.querySelector('.dbadge');if(b)b.textContent='Next';}});}
-  if(marked){marked.classList.add('now');var r=document.querySelector('.rail a[href="#'+marked.id+'"]');if(r)r.classList.add('on');}
+  if(marked){marked.classList.add('now');var rl=document.querySelector('.rail a[href="#'+marked.id+'"]');if(rl)rl.classList.add('on');}
 
-  document.querySelectorAll('.row').forEach(function(row){
-    var btn=row.querySelector('.tm'),t=0,run=null,last=null;
-    function paint(){var m=Math.floor(t/60),s=t%60;btn.textContent=(m<10?'0':'')+m+':'+(s<10?'0':'')+s;}
-    function step(){
-      var now=Date.now();
-      if(last!==null&&now-last>2000){t+=Math.round((now-last)/1000);}else{t++;}
-      last=now;paint();
-    }
-    row.addEventListener('click',function(){
-      if(run){clearInterval(run);run=null;row.classList.remove('on');last=null;}
-      else{last=Date.now();run=setInterval(step,1000);row.classList.add('on');}
+  function paintDay(day){
+    var tot=0,done=0,rows=[].slice.call(day.querySelectorAll('.row'));
+    rows.forEach(function(r){tot+=(r._t||0);if(r.classList.contains('done'))done++;});
+    var a=day.querySelector('.dtot'), b=day.querySelector('.dck');
+    if(a)a.textContent=fmt(tot);
+    if(b)b.textContent=done+'/'+rows.length+' done';
+  }
+
+  cards.forEach(function(day){
+    var dayId=day.id||day.dataset.date;
+    var rows=[].slice.call(day.querySelectorAll('.row'));
+    rows.forEach(function(row,i){
+      var key=dayId+'.'+i;
+      var btn=row.querySelector('.tm'), ck=row.querySelector('.ck');
+      var t=get('t.'+key,0), run=null, last=null;
+      row._t=t;
+      if(get('d.'+key,false)){row.classList.add('done');if(ck)ck.setAttribute('aria-pressed','true');}
+
+      function paint(){btn.textContent=fmt(t);row._t=t;paintDay(day);}
+      function step(){
+        var now=Date.now();
+        if(last!==null&&now-last>2000){t+=Math.round((now-last)/1000);}else{t++;}
+        last=now;paint();set('t.'+key,t);
+      }
+      function stop(){if(run){clearInterval(run);run=null;}last=null;row.classList.remove('on');set('t.'+key,t);}
+
+      row.addEventListener('click',function(e){
+        if(e.target.closest('.ck'))return;
+        if(run){stop();}
+        else{last=Date.now();run=setInterval(step,1000);row.classList.add('on');}
+      });
+      row.addEventListener('dblclick',function(e){
+        if(e.target.closest('.ck'))return;
+        if(run){clearInterval(run);run=null;}t=0;last=null;paint();set('t.'+key,0);row.classList.remove('on');
+      });
+      if(ck){
+        ck.addEventListener('click',function(e){
+          e.stopPropagation();
+          var on=!row.classList.contains('done');
+          row.classList.toggle('done',on);
+          ck.setAttribute('aria-pressed',on?'true':'false');
+          set('d.'+key,on);
+          if(on)stop();
+          paintDay(day);
+        });
+      }
+      paint();
     });
-    row.addEventListener('dblclick',function(){clearInterval(run);run=null;t=0;last=null;paint();row.classList.remove('on');});
-    paint();
+    paintDay(day);
   });
 })();
 </script>
